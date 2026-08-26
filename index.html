@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robotics Instructor | Arduino • Tinkercad • AI Tools</title>
+<style>
+:root{--bg:#07111f;--card:#0e1d31;--text:#eef6ff;--muted:#a9bdd3;--accent:#39d9ff;--accent2:#7c5cff;--line:#20344e}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,#06101d,#0a1728);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,92%);margin:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(6,16,29,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:15px 0}
+.logo{font-size:1.25rem;font-weight:800;color:var(--accent)}.logo span{color:#fff}
+.links{display:flex;gap:20px;flex-wrap:wrap}.links a{color:var(--muted);font-size:.94rem}.links a:hover{color:#fff}
+.hero{padding:92px 0 75px;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;background:#294cff22;filter:blur(70px);top:-170px;left:50%;transform:translateX(-50%)}
+.badge{display:inline-block;padding:7px 14px;border:1px solid #2e5d7b;border-radius:999px;color:var(--accent);background:#0b2031}
+h1{font-size:clamp(2.5rem,7vw,5.2rem);line-height:1.02;margin:20px 0 18px}
+.gradient{background:linear-gradient(90deg,var(--accent),#a38cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:740px;margin:0 auto 28px;color:var(--muted);font-size:1.08rem}
+.btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{padding:12px 20px;border-radius:12px;border:1px solid var(--line);font-weight:700}.primary{background:linear-gradient(90deg,var(--accent),#6c75ff);color:#04101c;border:0}.secondary{background:#0d1b2e}
+section{padding:68px 0}.section-title{text-align:center;margin-bottom:34px}.section-title h2{font-size:2rem;margin:0 0 8px}.section-title p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(145deg,#102238,#0b1728);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#35627d}.icon{font-size:2rem}.card h3{margin:10px 0 7px}.card p{color:var(--muted);margin:0}
+.course{display:flex;flex-direction:column}.course ul{padding-left:20px;color:var(--muted);flex:1}.course li{margin:6px 0}.course .btn{margin-top:14px;text-align:center}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}.panel{background:#0d1b2d;border:1px solid var(--line);border-radius:20px;padding:28px}.panel p{color:var(--muted)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px}.contact-item{padding:15px 0;border-bottom:1px solid var(--line)}.contact-item:last-child{border-bottom:0}.label{color:var(--muted);font-size:.9rem}
+.whatsapp{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:13px 18px;background:#25d366;color:#04120a;border-radius:12px;font-weight:800}
+form{display:grid;gap:12px}input,textarea,select{width:100%;padding:13px 14px;border-radius:11px;border:1px solid var(--line);background:#081526;color:#fff;font:inherit}textarea{min-height:120px;resize:vertical}button{cursor:pointer}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery-card{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#0d1b2d;min-height:220px;cursor:pointer}
+.gallery-card img{width:100%;height:240px;display:block;object-fit:cover;transition:.35s}
+.gallery-card:hover img{transform:scale(1.06)}
+.gallery-caption{position:absolute;left:0;right:0;bottom:0;padding:18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.88));font-weight:700}
+.gallery-placeholder{height:240px;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:var(--muted);background:linear-gradient(135deg,#10243b,#10182c)}
+.gallery-placeholder strong{display:block;color:#fff;font-size:1.15rem;margin-bottom:5px}
+.gallery-note{text-align:center;color:var(--muted);margin-top:18px;font-size:.92rem}
+
+/* Lightbox */
+.lightbox{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.9);align-items:center;justify-content:center;padding:25px}
+.lightbox.show{display:flex}
+.lightbox img{max-width:92vw;max-height:86vh;border-radius:14px;border:1px solid #36506b}
+.close-lightbox{position:absolute;right:24px;top:18px;font-size:2rem;color:#fff;cursor:pointer}
+
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);text-align:center}
+@media(max-width:800px){.grid,.about,.contact,.gallery-grid{grid-template-columns:1fr}.links{display:none}.hero{padding-top:65px}section{padding:52px 0}.gallery-card img,.gallery-placeholder{height:220px}}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="container nav">
+<a class="logo" href="#home">🤖 Robotics <span>Instructor</span></a>
+<div class="links">
+<a href="#home">Home</a>
+<a href="#tools">Tools</a>
+<a href="#courses">Courses</a>
+<a href="#gallery">Gallery</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+</nav>
+
+<header class="hero" id="home">
+<div class="container">
+<div class="badge">Learn • Build • Program • Innovate</div>
+<h1>Robotics <span class="gradient">Instructor</span></h1>
+<p>Learn robotics through Arduino, Tinkercad, and modern AI tools with practical, project-based training and hands-on guidance.</p>
+<div class="btns">
+<a class="btn primary" href="#courses">Explore Courses</a>
+<a class="btn secondary" href="#contact">Contact Instructor</a>
+</div>
+</div>
+</header>
+
+<section id="tools">
+<div class="container">
+<div class="section-title">
+<h2>Learning Tools</h2>
+<p>Explore the platforms and technologies used throughout the learning journey.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="icon">🔧</div><h3>Arduino</h3><p>Learn microcontrollers, sensors, LEDs, motors, electronics, and programming through practical projects.</p></div>
+<div class="card"><div class="icon">🧩</div><h3>Tinkercad</h3><p>Design and test virtual circuits and Arduino simulations without requiring physical hardware.</p></div>
+<div class="card"><div class="icon">🤖</div><h3>AI Tools</h3><p>Use AI for project ideas, coding assistance, planning, debugging, research, and creative technology learning.</p></div>
+</div>
+</div>
+</section>
+
+<section id="courses">
+<div class="container">
+<div class="section-title">
+<h2>Courses</h2>
+<p>Structured learning paths from beginner fundamentals to project-based robotics.</p>
+</div>
+<div class="grid">
+<div class="card course"><h3>Arduino Fundamentals</h3><p>Build a strong foundation in electronics and Arduino.</p><ul><li>Arduino basics</li><li>Digital and analog pins</li><li>LEDs, buzzers, and sensors</li><li>Mini practical projects</li></ul><a class="btn primary" href="#contact">Enquire Now</a></div>
+<div class="card course"><h3>Tinkercad Robotics</h3><p>Learn robotics through simulation and virtual experimentation.</p><ul><li>Virtual circuits</li><li>Arduino simulation</li><li>Sensor experiments</li><li>Project design and testing</li></ul><a class="btn primary" href="#contact">Enquire Now</a></div>
+<div class="card course"><h3>AI for Young Innovators</h3><p>Explore AI tools through responsible and creative technology activities.</p><ul><li>AI fundamentals</li><li>Prompting and idea generation</li><li>Coding assistance</li><li>AI-powered project concepts</li></ul><a class="btn primary" href="#contact">Enquire Now</a></div>
+</div>
+</div>
+</section>
+
+<section id="gallery">
+<div class="container">
+<div class="section-title">
+<h2>Gallery</h2>
+<p>Showcase robotics projects, classroom activities, workshops, and student achievements.</p>
+</div>
+<div class="gallery-grid">
+<div class="gallery-card" data-title="Arduino Projects">
+<div class="gallery-placeholder"><div><strong>Arduino Projects</strong><img src="https://6a81b1fa7cad5075a99df601.imgix.net/sandbox/f.jpg"><span>Add your project image here</span></div></div>
+</div>
+<div class="gallery-card" data-title="Tinkercad Activities">
+<div class="gallery-placeholder"><div><strong>Tinkercad Activities</strong><img src="https://6a81b1fa7cad5075a99df601.imgix.net/sandbox/c.jpg"><span>Add your simulation image here</span></div></div>
+</div>
+<div class="gallery-card" data-title="Arduino Projects">
+<div class="gallery-placeholder"><div><strong>Arduino Projects</strong><img src="https://6a81b1fa7cad5075a99df601.imgix.net/sandbox/a.jpg"><span>Add your project image here</span></div></div>
+</div>
+<div class="gallery-card" data-title="Arduino Projects">
+<div class="gallery-placeholder"><div><strong>Arduino Projects</strong><img src="https://6a81b1fa7cad5075a99df601.imgix.net/sandbox/a.jpg"><span>Add your project image here</span></div></div>
+</div>
+<div class="gallery-card" data-title="Arduino Projects">
+<div class="gallery-placeholder"><div><strong>Arduino Projects</strong><img src="https://6a81b1fa7cad5075a99df601.imgix.net/sandbox/d.jpg"><span>Add your project image here</span></div></div>
+</div>
+<div class="gallery-card" data-title="Arduino Projects">
+<div class="gallery-placeholder"><div><strong>Arduino Projects</strong><img src="https://6a81b1fa7cad5075a99df601.imgix.net/sandbox/e.jpg"><span>Add your project image here</span></div></div>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<div class="section-title">
+<h2>About</h2>
+<p>A practical and engaging approach to robotics and technology education.</p>
+</div>
+<div class="about">
+<div class="panel">
+<h3>Robotics Instructor</h3>
+<p>This platform helps learners understand technology and create their own projects using Arduino, Tinkercad, AI tools, and hands-on activities.</p>
+<p>Parents can contact the instructor directly for course information, project guidance, learning sessions, and enrollment enquiries.</p>
+</div>
+<div class="panel">
+<h3>Contact Details</h3>
+<div class="contact-item"><div class="label">Director</div>Mr. Aayush Kushwaha</div><div class="contact-item">
+<div class="label">Address</div>House No. 11, Maswanpur, Kanpur</div>
+<div class="contact-item"><div class="label">Contact Number</div>8173036769</div>
+<a class="whatsapp" href="https://wa.me/918173036769" target="_blank" rel="noopener">💬 WhatsApp Instructor</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2>Parents and Learners Contact</h2>
+      <p>Send an enquiry and continue the conversation directly through WhatsApp.</p>
+    </div>
+    <div class="contact">
+      <div class="panel">
+        <h3>WhatsApp Enquiry</h3>
+        <p>Enter the learner's name, class or age, preferred course, and your enquiry. The form will prepare a WhatsApp message automatically.</p>
+        <a class="whatsapp" href="https://wa.me/918173036769" target="_blank" rel="noopener">💬 Direct WhatsApp</a>
+      </div>
+      <div class="panel">
+        <form id="contactForm">
+          <input id="name" placeholder="Parent / Student Name" required>
+          <input id="className" placeholder="Class / Age">
+          <input id="contactNumber" placeholder="Contact Number">
+          <select id="course">
+            <option value="">Select Course</option>
+            <option>Arduino Fundamentals</option>
+            <option>Tinkercad Robotics</option>
+            <option>AI for Young Innovators</option>
+          </select>
+          <textarea id="message" placeholder="Your message / enquiry"></textarea>
+          <button class="btn primary" type="submit">Send via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© 2026 Robotics Instructor • Arduino • Tinkercad • AI Learning</div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <span class="close-lightbox" id="closeLightbox">&times;</span>
+  <img id="lightboxImage" alt="Gallery preview">
+</div>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const name = document.getElementById('name').value.trim();
+  const cls = document.getElementById('className').value.trim();
+  const course = document.getElementById('course').value;
+  const number = document.getElementById('contactNumber').value.trim(); // Fixed: changed 'number' to 'contactNumber'
+  const msg = document.getElementById('message').value.trim();
+  
+  const text = `Hello Robotics Instructor,
+
+Parent/Student Name: ${name}
+Class/Age: ${cls}
+Course: ${course}
+Contact Number: ${number}
+Message: ${msg}`;
+
+  window.open('https://wa.me/918173036769?text=' + encodeURIComponent(text), '_blank');
+});
+
+/* Gallery Lightbox */
+const galleryCards = document.querySelectorAll('.gallery-card');
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const closeLightbox = document.getElementById('closeLightbox');
+
+galleryCards.forEach(card => {
+  const img = card.querySelector('img');
+  if (img) {
+    card.addEventListener('click', () => {
+      lightboxImage.src = img.src;
+      lightboxImage.alt = img.alt || 'Gallery preview';
+      lightbox.classList.add('show');
+    });
+  }
+});
+
+closeLightbox.addEventListener('click', () => lightbox.classList.remove('show'));
+lightbox.addEventListener('click', e => {
+  if (e.target === lightbox) lightbox.classList.remove('show');
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') lightbox.classList.remove('show');
+});
+</script>
+</body>
+</html>
